@@ -1,10 +1,230 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Mənim Saytım</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelWall — Global Advertising Wall</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--line:#26344b;--muted:#9ba9bd;--text:#f4f7fb;--cyan:#67e8f9;--blue:#6d8cff;--green:#8ef0c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3150 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{font-size:21px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:25px;color:#bdc8d8;font-size:13px}.btn{border:0;border-radius:11px;padding:12px 18px;background:linear-gradient(120deg,#69e4ed,#7e9bff);color:#07111d;font-weight:800;cursor:pointer}.btn.secondary{background:#1a2940;color:#eaf2ff;border:1px solid #344761}.hero{text-align:center;padding:64px 0 34px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid #36506d;border-radius:99px;color:#b5eefa;background:#102238;font-size:12px}.dot{width:7px;height:7px;background:#79f0bc;border-radius:50%;box-shadow:0 0 12px #79f0bc}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2.8px;margin:20px auto 16px;max-width:850px}.grad{background:linear-gradient(90deg,#8beaf3,#91aaff);color:transparent;background-clip:text}.hero p{color:#aab8ca;max-width:650px;margin:0 auto 24px;font-size:17px}.stats{display:flex;justify-content:center;gap:38px;margin:27px 0 0;color:#9ba9bd;font-size:12px}.stats b{display:block;color:#f4f7fb;font-size:19px}
+.wall-card{background:linear-gradient(145deg,#111e31,#0b1423);border:1px solid #2a3c56;border-radius:20px;padding:18px;box-shadow:0 25px 90px #0008}.wall-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:13px}.wall-head h2{font-size:15px;margin:0}.wall-head small{color:var(--muted)}.wall-wrap{height:390px;background:#070c15;border:1px solid #2b3b53;border-radius:12px;overflow:hidden;position:relative;cursor:crosshair}.wall-wrap canvas{width:100%;height:100%;display:block}.wall-tip{position:absolute;bottom:12px;left:12px;background:#08111ddd;border:1px solid #344761;border-radius:8px;padding:7px 10px;font-size:11px;color:#c8d4e5;pointer-events:none}.wall-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#9eacc0;font-size:12px}.legend{display:flex;gap:15px;flex-wrap:wrap}.key{display:flex;gap:6px;align-items:center}.swatch{width:9px;height:9px;border-radius:2px;background:#263a54}.swatch.taken{background:#5b78ad}.swatch.sel{background:#75e8ee}
+.section{padding:66px 0}.section h2{text-align:center;font-size:32px;letter-spacing:-1px;margin:0 0 9px}.sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:600px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{background:#101a2b;border:1px solid #293b54;border-radius:16px;padding:22px}.plan.featured{border-color:#6ddde8;box-shadow:0 0 0 1px #6ddde833}.plan h3{margin:0 0 7px}.price{font-size:32px;font-weight:850;letter-spacing:-1px}.price small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}.plan p,.plan li{color:#aab8ca;font-size:13px}.plan ul{padding-left:18px;min-height:100px}.plan .btn{width:100%;margin-top:8px}.pill{font-size:10px;color:#9cf0f3;border:1px solid #426777;border-radius:99px;padding:4px 8px;float:right}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:20px;border:1px solid #293b54;border-radius:14px;background:#0e1828}.step strong{display:block;margin:10px 0 4px}.step p{color:var(--muted);font-size:13px;margin:0}.num{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#1c3650;color:#8beaf3;font-weight:800}
+footer{border-top:1px solid #ffffff14;padding:25px 0;color:#8594aa;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#030711d9;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(480px,100%);background:#101b2d;border:1px solid #3a506d;border-radius:18px;padding:23px;box-shadow:0 25px 90px #000b}.dialog h3{margin:0 0 5px}.dialog p{color:#aab8ca;font-size:13px}.field{display:block;margin:13px 0;color:#c5d0df;font-size:12px}.field input,.field select{display:block;width:100%;margin-top:6px;background:#091321;border:1px solid #354760;color:white;border-radius:9px;padding:12px;font:inherit}.dialog-actions{display:flex;gap:9px;margin-top:17px}.dialog-actions button{flex:1}.notice{background:#182a40;border:1px solid #36516c;color:#c8d8e9;border-radius:10px;padding:10px;font-size:11px;margin-top:12px}
+@media(max-width:760px){.navlinks{display:none}.hero{padding-top:45px}.stats{gap:18px}.wall-wrap{height:300px}.plans,.steps{grid-template-columns:1fr}.wall-head{align-items:flex-start;flex-direction:column}.wall-foot{align-items:flex-start;flex-direction:column}.section{padding:48px 0}}
+
+.wall-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0}
+.wall-filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid #354760;background:#0b1524;color:#b9c7d9;border-radius:999px;padding:8px 13px;font:inherit;font-size:12px;cursor:pointer}.filter.active{background:#17364a;border-color:#67e8f9;color:#a9f4f8}
+.wall-search{width:min(260px,100%);background:#091321;border:1px solid #354760;color:white;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px}
+.ad-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:112px;grid-auto-flow:dense;gap:12px}
+.ad-tile{min-width:0;position:relative;overflow:hidden;border:1px solid #2a3d57;border-radius:14px;background:#0b1524;color:var(--text);text-align:left;padding:0;display:flex;flex-direction:column;cursor:default}
+.tile-wide{grid-column:span 2}.tile-tall{grid-row:span 2}
+.tile-art{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;text-align:center;padding:14px;overflow:hidden}
+.tile-word{font-weight:900;letter-spacing:2px;font-size:clamp(15px,2vw,25px)}.tile-symbol{font-size:24px}.tile-art small{font-size:9px;letter-spacing:2px;opacity:.8}
+.art-travel{background:radial-gradient(circle at 75% 20%,#547f9b,#19354c 48%,#101d35)}.art-forma{background:linear-gradient(145deg,#d6c4aa,#806d63);color:#201b1a}.art-coffee{background:linear-gradient(145deg,#b67c4c,#4b2d25);color:#fff0d9}.art-orbit{background:radial-gradient(circle at 50% 50%,#386c91,#14243e 65%);color:#d9f7ff}.art-atelier{background:linear-gradient(145deg,#c9b6a4,#675d56);color:#231d1b}.art-green{background:linear-gradient(145deg,#8ebd91,#245b4d);color:#f0ffe9}
+.tile-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#101c2d;font-size:11px}.tile-meta small{color:#94a7bf;font-size:10px;text-align:right}
+.available-tile{border:1px dashed #527c91;background:linear-gradient(145deg,#102337,#0b1726);align-items:flex-start;justify-content:center;padding:15px;gap:5px;cursor:pointer;transition:.18s}
+.available-tile:hover{border-color:#67e8f9;transform:translateY(-2px);background:#122b3e}
+.available-tile .plus{font-size:23px;line-height:1;color:#77e9ef}.available-tile strong{font-size:13px}.available-tile small{font-size:10px;color:#9eb0c5}.tile-cta{font-size:10px;color:#8cecf1;margin-top:5px}
+.ad-tile.is-hidden{display:none}.ad-tile.selected-space{outline:2px solid #67e8f9;outline-offset:2px}
+@media(max-width:760px){.ad-wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:105px;gap:9px}.wall-tools{align-items:stretch;flex-direction:column}.wall-search{width:100%}.tile-meta{font-size:10px}.tile-meta small{font-size:9px}}
+@media(max-width:420px){.ad-wall{grid-auto-rows:92px}.tile-meta{align-items:flex-start;flex-direction:column;gap:1px}.tile-meta small{text-align:left}.tile-wide{grid-column:span 2}}
+
+</style>
 </head>
 <body>
-    <h1>Saytıma xoş gəlmisiniz!</h1>
-    <p>Bu mənim ilk saytımdır.</p>
-</body>
-</html>
+<header><div class="wrap nav"><a class="brand" href="#">PIXEL<span>WALL</span></a><nav class="navlinks"><a href="#wall">Ad wall</a><a href="#pricing">Pricing</a><a href="#how">How it works</a></nav><div style="display:flex;gap:8px;align-items:center"><button class="btn secondary" onclick="openDashboard()">My account</button><button class="btn secondary" onclick="openAuth('login')">Log in</button><button class="btn" onclick="openAuth('signup')">Sign up</button></div></div></header>
+<main>
+<section class="hero wrap">
+<div class="eyebrow"><i class="dot"></i> A global advertising wall for everyone</div>
+<h1>Your brand. <span class="grad">One pixel</span> closer to the world.</h1>
+<p>Reserve a place on a shared digital billboard. Showcase your brand to visitors from around the world.</p>
+<button class="btn" onclick="document.querySelector('#wall').scrollIntoView({behavior:'smooth'})">Explore the wall ↘</button>
+<div class="stats"><div><b>1,000,000</b>pixels on the wall</div><div><b id="available">982,400</b>pixels available*</div><div><b>Global</b>business showcase</div></div>
+</section>
+<section class="wrap" id="wall">
+<div class="wall-card">
+  <div class="wall-head">
+    <div><h2>Explore the PixelWall</h2><small>Different-sized spaces for brands of every size</small></div>
+    <small>LIVE WALL PREVIEW · DEMO INVENTORY</small>
+  </div>
+  <div class="wall-tools">
+    <div class="wall-filters" role="group" aria-label="Filter advertising cards">
+      <button class="filter active" data-filter="all">All spaces</button>
+      <button class="filter" data-filter="available">Available</button>
+      <button class="filter" data-filter="featured">Featured brands</button>
+    </div>
+    <input id="wallSearch" class="wall-search" type="search" placeholder="Search brands or categories…" aria-label="Search brands or categories">
+  </div>
+  <div class="ad-wall" id="adWall">
+    <article class="ad-tile tile-wide brand-tile" data-type="brand" data-name="Northstar Travel" data-category="Travel">
+      <div class="tile-art art-travel"><span class="tile-symbol">✦</span><span class="tile-word">NORTHSTAR</span><small>TRAVEL BEYOND ORDINARY</small></div>
+      <div class="tile-meta"><span>Northstar Travel</span><small>Travel · Featured</small></div>
+    </article>
+    <article class="ad-tile tile-tall brand-tile" data-type="brand" data-name="Forma Studio" data-category="Design">
+      <div class="tile-art art-forma"><span class="tile-word">FORMA</span><small>DESIGN WITH PURPOSE</small></div>
+      <div class="tile-meta"><span>Forma Studio</span><small>Design</small></div>
+    </article>
+    <article class="ad-tile brand-tile" data-type="brand" data-name="Nova Coffee" data-category="Food">
+      <div class="tile-art art-coffee"><span class="tile-symbol">☼</span><span class="tile-word">NOVA</span><small>COFFEE ROASTERS</small></div>
+      <div class="tile-meta"><span>Nova Coffee</span><small>Food & drink</small></div>
+    </article>
+    <article class="ad-tile tile-wide brand-tile" data-type="brand" data-name="Orbit Tech" data-category="Technology">
+      <div class="tile-art art-orbit"><span class="tile-symbol">◉</span><span class="tile-word">ORBIT TECH</span><small>BUILD WHAT'S NEXT</small></div>
+      <div class="tile-meta"><span>Orbit Tech</span><small>Technology · Featured</small></div>
+    </article>
+    <article class="ad-tile brand-tile" data-type="brand" data-name="Atelier Home" data-category="Lifestyle">
+      <div class="tile-art art-atelier"><span class="tile-word">ATELIER</span><small>LIVE BEAUTIFULLY</small></div>
+      <div class="tile-meta"><span>Atelier Home</span><small>Lifestyle</small></div>
+    </article>
+    <article class="ad-tile tile-tall brand-tile" data-type="brand" data-name="Greenline" data-category="Sustainability">
+      <div class="tile-art art-green"><span class="tile-symbol">♧</span><span class="tile-word">GREENLINE</span><small>GROW A BETTER FUTURE</small></div>
+      <div class="tile-meta"><span>Greenline</span><small>Sustainability</small></div>
+    </article>
+    <button class="ad-tile tile-wide available-tile" type="button" onclick="selectSpace('wide')">
+      <span class="plus">＋</span><strong>Your brand belongs here</strong><small>Available advertising space · Large</small><span class="tile-cta">Choose this space ↗</span>
+    </button>
+    <button class="ad-tile available-tile" type="button" onclick="selectSpace('standard')">
+      <span class="plus">＋</span><strong>Make your mark</strong><small>Available advertising space</small><span class="tile-cta">Choose space ↗</span>
+    </button>
+    <button class="ad-tile available-tile" type="button" onclick="selectSpace('compact')">
+      <span class="plus">＋</span><strong>Get noticed</strong><small>Available advertising space</small><span class="tile-cta">Choose space ↗</span>
+    </button>
+  </div>
+  <div class="wall-foot"><div class="legend"><span class="key"><i class="swatch taken"></i> Example brand</span><span class="key"><i class="swatch sel"></i> Available space</span></div><span id="selectionText">Choose an available card to start</span></div>
+</div>
+</section>
+<section class="section wrap" id="pricing">
+<h2>Simple plans. Lasting visibility.</h2><p class="sub">Choose a monthly subscription in US dollars. Your plan renews each month until canceled.</p>
+<div class="plans">
+<article class="plan"><h3>Starter</h3><div class="price">$9 <small>/ month</small></div><p>For small businesses getting noticed.</p><ul><li>10 × 10 pixel block</li><li>Logo or image and website link</li><li>Standard placement</li></ul><button class="btn secondary" onclick="choosePlan('Starter',9)">Choose Starter</button></article>
+<article class="plan featured"><span class="pill">POPULAR</span><h3>Business</h3><div class="price">$29 <small>/ month</small></div><p>More space for growing brands.</p><ul><li>20 × 20 pixel block</li><li>Logo, image and destination link</li><li>Priority placement</li></ul><button class="btn" onclick="choosePlan('Business',29)">Choose Business</button></article>
+<article class="plan"><h3>Premium</h3><div class="price">$79 <small>/ month</small></div><p>Stand out with a larger presence.</p><ul><li>30 × 30 pixel block</li><li>Featured image and destination link</li><li>Premium placement</li></ul><button class="btn secondary" onclick="choosePlan('Premium',79)">Choose Premium</button></article>
+</div>
+</section>
+<section class="section wrap" id="how"><h2>How it works</h2><p class="sub">Three simple steps from sign-up to your place on the wall.</p><div class="steps"><div class="step"><span class="num">1</span><strong>Choose your space</strong><p>Choose an available advertising card and select a monthly plan.</p></div><div class="step"><span class="num">2</span><strong>Add your business</strong><p>Upload your brand image, add a short description and link to your website.</p></div><div class="step"><span class="num">3</span><strong>Go live</strong><p>After review and successful payment, your advertisement appears on the wall.</p></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 PixelWall · Mixed-size card wall prototype. Prices and inventory are illustrative; no live bookings or payments are processed.</div></footer>
+<div class="modal" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle"><div class="dialog" style="width:min(720px,100%);max-height:88vh;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h3 id="dashboardTitle">My PixelWall account</h3><p style="margin:4px 0 0">Your advertising activity at a glance.</p></div><button class="btn secondary" onclick="closeDashboard()">Close</button></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0">
+<div class="step"><span style="color:#9ba9bd;font-size:11px">Ad requests</span><strong id="dashRequests" style="font-size:24px">0</strong></div>
+<div class="step"><span style="color:#9ba9bd;font-size:11px">Monthly plan</span><strong id="dashPlan" style="font-size:17px">—</strong></div>
+<div class="step"><span style="color:#9ba9bd;font-size:11px">Account status</span><strong style="font-size:17px;color:#f4d28a">Demo</strong></div>
+</div>
+<h3 style="font-size:15px;margin:18px 0 8px">My advertising requests</h3>
+<div id="dashboardRequests" class="notice">No requests yet. Choose an available card on the wall to get started.</div>
+<div class="notice">This dashboard currently reads demo requests saved in this browser only. It is not connected to a real account, shared database, live ad inventory or payment system.</div>
+<div class="dialog-actions"><button class="btn" onclick="closeDashboard();document.getElementById('wall').scrollIntoView({behavior:'smooth'})">Browse ad spaces</button></div>
+</div></div>
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog">
+<h3 id="authTitle">Create your PixelWall account</h3><p id="authSubtitle">Sign up with your email or Google account.</p>
+<div class="dialog-actions" style="margin-top:14px"><button class="btn secondary" onclick="googleDemo()">Continue with Google</button></div>
+<div style="text-align:center;color:#8292a8;font-size:11px;margin:12px 0">OR CONTINUE WITH EMAIL</div>
+<label class="field">Email address<input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label class="field">Password<input id="authPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
+<div class="dialog-actions"><button class="btn secondary" onclick="closeAuth()">Cancel</button><button class="btn" id="authSubmit" onclick="emailAuth()">Create account</button></div>
+<p id="authResult" aria-live="polite"></p>
+<div class="notice">Prototype only: email/password registration and Google OAuth are visual demos. Secure account creation, sign-in, password storage and Google verification require a backend and OAuth configuration.</div>
+</div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><h3 id="modalTitle">Reserve your advertising space</h3><p id="modalSummary">Tell us where to send your reservation details.</p>
+<label class="field">Business name<input id="business" placeholder="Your business name"></label>
+<label class="field">Business website<input id="website" placeholder="https://example.com"></label>
+<label class="field">Contact email<input id="email" type="email" placeholder="you@business.com"></label>
+<div class="notice"><strong>Monthly subscription · USD</strong><br>Your selected plan renews automatically every month. You can cancel before the next renewal.</div>
+<label class="field">Plan<select id="plan"><option value="Starter">Starter — $9/month</option><option value="Business" selected>Business — $29/month</option><option value="Premium">Premium — $79/month</option></select></label>
+<label class="field" style="display:flex;gap:9px;align-items:flex-start"><input id="consent" type="checkbox" style="width:auto;margin:2px 0 0"> I understand this is a monthly recurring subscription and agree to the plan terms.</label><div class="notice">Demo only: no payment is taken and no live advertising space is reserved. Live subscriptions require a secure backend, verified inventory and a payment provider.</div>
+<div class="dialog-actions"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" onclick="submitDemo()">Send demo request</button></div><p id="formResult" aria-live="polite"></p></div></div>
+<script>
+function openDashboard(){
+  const requests=JSON.parse(localStorage.getItem('pixelwall_demo_requests')||'[]');
+  document.getElementById('dashRequests').textContent=requests.length;
+  document.getElementById('dashPlan').textContent=requests.length?requests[requests.length-1].plan:'—';
+  const target=document.getElementById('dashboardRequests');
+  if(!requests.length){
+    target.textContent='No requests yet. Choose an available card on the wall to get started.';
+  } else {
+    target.innerHTML=requests.slice().reverse().map((r)=>`<div style="padding:10px 0;border-bottom:1px solid #344761"><strong>${escapeDashboard(r.business)}</strong><div style="color:#aab8ca;font-size:12px">${escapeDashboard(r.plan)} · $${Number(r.amountUSD)} USD/month · ${escapeDashboard(r.status)}</div><div style="color:#8292a8;font-size:11px">${new Date(r.createdAt).toLocaleString()}</div></div>`).join('');
+  }
+  document.getElementById('dashboardModal').classList.add('open');
+}
+function closeDashboard(){document.getElementById('dashboardModal').classList.remove('open')}
+function escapeDashboard(value){
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function openAuth(mode){
+  const signup=mode==='signup';
+  document.getElementById('authTitle').textContent=signup?'Create your PixelWall account':'Welcome back';
+  document.getElementById('authSubtitle').textContent=signup?'Sign up with your email or Google account.':'Log in with your email or Google account.';
+  document.getElementById('authSubmit').textContent=signup?'Create account':'Log in';
+  document.getElementById('authPassword').autocomplete=signup?'new-password':'current-password';
+  document.getElementById('authResult').textContent='';
+  document.getElementById('authModal').classList.add('open');
+}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function emailAuth(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const result=document.getElementById('authResult');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){result.textContent='Please enter a valid email address.';return}
+  if(password.length<8){result.textContent='Password must contain at least 8 characters.';return}
+  result.textContent='The form is validated. Live account creation/login is not connected in this prototype.';
+}
+function googleDemo(){
+  document.getElementById('authResult').textContent='Google sign-in is shown as an option, but OAuth is not connected yet.';
+}
+
+let selected=null;
+const spaceDetails={
+  wide:{label:'Large advertising card',size:'2 × 1 card units'},
+  standard:{label:'Standard advertising card',size:'1 × 1 card unit'},
+  compact:{label:'Compact advertising card',size:'1 × 1 card unit'}
+};
+function selectSpace(kind){
+  selected={kind,...spaceDetails[kind]};
+  document.querySelectorAll('.available-tile').forEach(el=>el.classList.remove('selected-space'));
+  const tile=[...document.querySelectorAll('.available-tile')].find(el=>el.getAttribute('onclick')?.includes(kind));
+  if(tile)tile.classList.add('selected-space');
+  document.getElementById('selectionText').textContent='Selected: '+selected.label;
+  document.getElementById('modalSummary').textContent='You selected a '+selected.label.toLowerCase()+' ('+selected.size+'). Choose a monthly plan to continue.';
+  openModal();
+}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function choosePlan(p,price){document.getElementById('plan').value=p;document.getElementById('modalSummary').textContent=`You selected ${p} at $${price} per month. This is a recurring monthly subscription billed in USD.`;openModal()}
+function submitDemo(){
+  const b=document.getElementById('business').value.trim();
+  const e=document.getElementById('email').value.trim();
+  const w=document.getElementById('website').value.trim();
+  const p=document.getElementById('plan').value;
+  const result=document.getElementById('formResult');
+  if(!b||!e){result.textContent='Please enter your business name and email.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){result.textContent='Please enter a valid email address.';return}
+  if(!document.getElementById('consent').checked){result.textContent='Please confirm that you understand the monthly subscription.';return}
+  if(!selected){result.textContent='Please choose an available advertising card first.';return}
+  const prices={Starter:9,Business:29,Premium:79};
+  const request={business:b,email:e,website:w,plan:p,amountUSD:prices[p],currency:'USD',billing:'monthly',recurring:true,space:selected,createdAt:new Date().toISOString(),status:'demo_request'};
+  const requests=JSON.parse(localStorage.getItem('pixelwall_demo_requests')||'[]');
+  requests.push(request);localStorage.setItem('pixelwall_demo_requests',JSON.stringify(requests));
+  result.textContent=`Demo request saved in this browser: $${prices[p]} USD per month. No payment was taken and no live reservation was created.`;
+}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const mode=btn.dataset.filter;
+  document.querySelectorAll('.ad-tile').forEach(tile=>{
+    tile.classList.toggle('is-hidden',mode==='available'?!tile.classList.contains('available-tile'):mode==='featured'?!tile.dataset.name||!['Northstar Travel','Orbit Tech'].includes(tile.dataset.name):false);
+  });
+}));
+document.getElementById('wallSearch').addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase();
+  document.querySelectorAll('.ad-tile').forEach(tile=>{
+    const text=(tile.dataset.name||tile.innerText).toLowerCase();
+    tile.classList.toggle('is-hidden',!text.includes(q));
+  });
+});
+</script>
+</body></html>
